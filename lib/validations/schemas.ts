@@ -14,7 +14,7 @@ export const registerSchema = z
       .min(8, "Password minimal 8 karakter")
       .regex(/[A-Za-z]/, "Password harus mengandung huruf")
       .regex(/[0-9]/, "Password harus mengandung angka"),
-    confirmPassword: z.string(),
+    confirmPassword: z.string().min(1, "Konfirmasi password wajib diisi"),
   })
   .refine((data) => data.password === data.confirmPassword, {
     message: "Konfirmasi password tidak cocok",

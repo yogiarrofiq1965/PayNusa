@@ -9,6 +9,7 @@ import { formatIDR, formatWIB } from "@/lib/utils";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { PasswordInput } from "@/components/ui/password-input";
 import { Label } from "@/components/ui/label";
 import { StatusBadge } from "@/components/dashboard/status-badge";
 
@@ -202,8 +203,7 @@ export default function WithdrawalsPage() {
                   <ShieldCheck className="h-4 w-4 text-indigo-800" />
                   PIN Keamanan Transaksi Platform (6 digit)
                 </Label>
-                <Input
-                  type="password"
+                <PasswordInput
                   inputMode="numeric"
                   maxLength={6}
                   value={pin}

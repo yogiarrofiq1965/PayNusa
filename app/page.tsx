@@ -66,14 +66,15 @@ export default function LandingPage() {
             <a href="#integrasi" className="hover:text-indigo-900">API</a>
           </nav>
 
-          <div className="flex items-center gap-2.5">
-            <Button variant="ghost" asChild>
+          <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+            <Button variant="ghost" size="sm" className="px-2.5 sm:px-4 sm:h-10 sm:text-sm" asChild>
               <Link href="/login">Masuk</Link>
             </Button>
-            <Button asChild>
+            <Button size="sm" className="px-3 sm:px-4 sm:h-10 sm:text-sm" asChild>
               <Link href="/register">
-                Daftar Merchant
-                <ArrowRight className="h-4 w-4" />
+                <span className="sm:hidden">Daftar</span>
+                <span className="hidden sm:inline">Daftar Merchant</span>
+                <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
               </Link>
             </Button>
           </div>
@@ -198,8 +199,12 @@ export default function LandingPage() {
                 Integrasi API Cepat & Aman
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-indigo-100">
-                Gunakan endpoint standar `/api/v1/payments`, `/api/v1/transactions`,
-                `/api/v1/balance`, `/api/v1/settlements`, dan `/api/v1/withdrawals`
+                Gunakan endpoint standar{" "}
+                <code className="rounded bg-indigo-900/80 px-1.5 py-0.5 text-xs">/api/v1/payments</code>,{" "}
+                <code className="rounded bg-indigo-900/80 px-1.5 py-0.5 text-xs">/api/v1/transactions</code>,{" "}
+                <code className="rounded bg-indigo-900/80 px-1.5 py-0.5 text-xs">/api/v1/balance</code>,{" "}
+                <code className="rounded bg-indigo-900/80 px-1.5 py-0.5 text-xs">/api/v1/settlements</code>, dan{" "}
+                <code className="rounded bg-indigo-900/80 px-1.5 py-0.5 text-xs">/api/v1/withdrawals</code>{" "}
                 dengan autentikasi HMAC signature dan idempotency key.
               </p>
               <div className="mt-6">

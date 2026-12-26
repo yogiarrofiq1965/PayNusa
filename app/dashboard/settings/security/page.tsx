@@ -5,6 +5,7 @@ import { ShieldCheck, Loader2, AlertTriangle } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { PasswordInput } from "@/components/ui/password-input";
 import { Label } from "@/components/ui/label";
 
 export default function SecuritySettingsPage() {
@@ -86,8 +87,7 @@ export default function SecuritySettingsPage() {
             )}
             <div className="space-y-1.5">
               <Label>Password Akun Saat Ini</Label>
-              <Input
-                type="password"
+              <PasswordInput
                 value={currentPassword}
                 onChange={(e) => setCurrentPassword(e.target.value)}
                 required
@@ -95,8 +95,7 @@ export default function SecuritySettingsPage() {
             </div>
             <div className="space-y-1.5">
               <Label>PIN Lama (kosongkan jika baru pertama kali membuat)</Label>
-              <Input
-                type="password"
+              <PasswordInput
                 inputMode="numeric"
                 maxLength={6}
                 value={currentPin}
@@ -105,8 +104,7 @@ export default function SecuritySettingsPage() {
             </div>
             <div className="space-y-1.5">
               <Label>PIN Baru (6 digit angka)</Label>
-              <Input
-                type="password"
+              <PasswordInput
                 inputMode="numeric"
                 maxLength={6}
                 value={newPin}
@@ -116,8 +114,7 @@ export default function SecuritySettingsPage() {
             </div>
             <div className="space-y-1.5">
               <Label>Konfirmasi PIN Baru</Label>
-              <Input
-                type="password"
+              <PasswordInput
                 inputMode="numeric"
                 maxLength={6}
                 value={confirmPin}

@@ -9,6 +9,7 @@ import { registerSchema } from "@/lib/validations/schemas";
 import { createClient, isSupabaseConfigured } from "@/lib/supabase/client";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { PasswordInput } from "@/components/ui/password-input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import type { z } from "zod";
@@ -73,7 +74,7 @@ export default function RegisterPage() {
         </CardDescription>
       </CardHeader>
       <CardContent>
-        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+        <form onSubmit={form.handleSubmit(onSubmit)} noValidate className="space-y-4">
           {errorMsg && (
             <div className="flex items-start gap-2 rounded-lg border border-rose-200 bg-rose-50 p-3 text-xs text-rose-700">
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
@@ -114,9 +115,8 @@ export default function RegisterPage() {
 
           <div className="space-y-1.5">
             <Label htmlFor="password">Password</Label>
-            <Input
+            <PasswordInput
               id="password"
-              type="password"
               placeholder="Minimal 8 karakter (huruf & angka)"
               {...form.register("password")}
             />
@@ -127,9 +127,8 @@ export default function RegisterPage() {
 
           <div className="space-y-1.5">
             <Label htmlFor="confirmPassword">Konfirmasi Password</Label>
-            <Input
+            <PasswordInput
               id="confirmPassword"
-              type="password"
               placeholder="Ulangi password"
               {...form.register("confirmPassword")}
             />
