@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { getPaymentProvider } from "@/lib/providers";
 import { createAdminSupabaseClient } from "@/lib/supabase/admin";
 import { dispatchMerchantWebhook } from "@/lib/webhooks/dispatcher";
+import { sendDynamicQrisCallback } from "@/lib/webhooks/qris-callback";
 
 /**
  * Inbound official payment & disbursement provider webhook endpoint.
@@ -132,6 +133,26 @@ export async function POST(request: Request) {
               status: "PAID",
             },
           });
+
+          // If linked to a Dynamic QRIS, update status & send verified callback
+          const { data: dyn } = await admin
+            .from("dynamic_qris")
+            .select("id")
+            .eq("reference_id", tx.reference_id)
+            .maybeSingle();
+
+          if (dyn) {
+            await admin
+              .from("dynamic_qris")
+              .update({ payment_status: "Paid", paid_at: new Date().toISOString() })
+              .eq("id", dyn.id);
+
+            await sendDynamicQrisCallback({
+              dynamicQrisId: dyn.id,
+              eventType: "payment.paid",
+              idempotencyKey: `${tx.reference_id}:payment.paid`,
+            });
+          }
         }
       } else if (verification.status === "FAILED" || verification.status === "EXPIRED") {
         await admin
@@ -150,6 +171,26 @@ export async function POST(request: Request) {
             status: verification.status,
           },
         });
+
+        const { data: dyn } = await admin
+          .from("dynamic_qris")
+          .select("id")
+          .eq("reference_id", tx.reference_id)
+          .maybeSingle();
+
+        if (dyn) {
+          const mapped = verification.status === "EXPIRED" ? "Expired" : "Failed";
+          await admin
+            .from("dynamic_qris")
+            .update({ payment_status: mapped })
+            .eq("id", dyn.id);
+
+          await sendDynamicQrisCallback({
+            dynamicQrisId: dyn.id,
+            eventType: verification.status === "EXPIRED" ? "payment.expired" : "payment.failed",
+            idempotencyKey: `${tx.reference_id}:payment.${verification.status.toLowerCase()}`,
+          });
+        }
       }
     }
   }

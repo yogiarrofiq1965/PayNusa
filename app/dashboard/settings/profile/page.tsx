@@ -51,7 +51,7 @@ export default function ProfileSettingsPage() {
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-bold tracking-tight text-slate-900">Profil Akun</h1>
-        <p className="text-sm text-slate-500">Perbarui informasi personal pemilik akun PayNusa.</p>
+        <p className="text-sm text-slate-500">Perbarui informasi personal pemilik akun NusaPay.</p>
       </div>
 
       <Card className="max-w-2xl">

@@ -10,7 +10,7 @@ export default async function AdminLayout({
   const ctx = await getAuthContext();
   return (
     <SidebarShell
-      businessName="PayNusa Platform Admin"
+      businessName="NusaPay Platform Admin"
       userName={ctx?.profile?.full_name || "Administrator"}
       environment={getEnvMode()}
       isAdmin={true}

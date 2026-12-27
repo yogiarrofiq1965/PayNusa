@@ -118,7 +118,7 @@ export class XenditProviderAdapter implements PaymentProviderAdapter {
           external_id: input.referenceId,
           amount: input.amount,
           currency: input.currency || "IDR",
-          description: input.description || `PayNusa ${input.referenceId}`,
+          description: input.description || `NusaPay ${input.referenceId}`,
           invoice_duration: input.expiresInSeconds,
           customer: input.customerEmail
             ? { given_names: input.customerName, email: input.customerEmail }
@@ -275,7 +275,7 @@ export class XenditProviderAdapter implements PaymentProviderAdapter {
           bank_code: input.channelCode,
           account_holder_name: input.accountHolderName,
           account_number: input.accountNumber,
-          description: input.description || `PayNusa Payout ${input.referenceId}`,
+          description: input.description || `NusaPay Payout ${input.referenceId}`,
         }),
       });
 
@@ -330,7 +330,7 @@ export class XenditProviderAdapter implements PaymentProviderAdapter {
       success: true,
       supported: false,
       message:
-        "Xendit mengelola jadwal settlement acquirer tersendiri. PayNusa mencatat settlement internal setelah dana terkonfirmasi.",
+        "Xendit mengelola jadwal settlement acquirer tersendiri. NusaPay mencatat settlement internal setelah dana terkonfirmasi.",
     };
   }
 

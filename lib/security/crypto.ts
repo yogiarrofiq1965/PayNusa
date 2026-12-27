@@ -23,8 +23,8 @@ export function timingSafeEqualHex(a: string, b: string): boolean {
 }
 
 export function generateApiKeyPair(env: "sandbox" | "production") {
-  const prefix = env === "production" ? "pn_live_" : "pn_test_";
-  const secretPrefix = env === "production" ? "pns_live_" : "pns_test_";
+  const prefix = env === "production" ? "np_live_" : "np_test_";
+  const secretPrefix = env === "production" ? "nps_live_" : "nps_test_";
   const apiKey = `${prefix}${crypto.randomBytes(20).toString("hex")}`;
   const secretKey = `${secretPrefix}${crypto.randomBytes(28).toString("hex")}`;
 

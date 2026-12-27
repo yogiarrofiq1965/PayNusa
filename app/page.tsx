@@ -53,10 +53,10 @@ export default function LandingPage() {
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
           <Link href="/" className="flex items-center gap-2.5">
             <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-900 text-sm font-bold text-white shadow-sm">
-              PN
+              NP
             </div>
             <span className="text-lg font-bold tracking-tight text-indigo-950">
-              PayNusa
+              NusaPay
             </span>
           </Link>
 
@@ -216,7 +216,7 @@ export default function LandingPage() {
             <pre className="overflow-x-auto rounded-xl bg-slate-950/70 p-4 text-xs leading-relaxed text-indigo-100 border border-indigo-800/60">
 {`POST /api/v1/payments
 Headers:
-  X-API-Key: pn_test_...
+  X-API-Key: np_test_...
   X-Timestamp: 1735232400
   X-Nonce: unique-uuid
   X-Signature: <hmac-sha256>
@@ -235,7 +235,7 @@ Headers:
 
       <footer className="border-t border-slate-200 bg-white py-6">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-4 text-xs text-slate-500 sm:flex-row sm:px-6">
-          <p>© {new Date().getFullYear()} PayNusa. Platform Payment Gateway Modular.</p>
+          <p>© {new Date().getFullYear()} NusaPay. Platform Payment Gateway Modular.</p>
           <p>Semua transaksi produksi wajib menggunakan API provider berizin.</p>
         </div>
       </footer>

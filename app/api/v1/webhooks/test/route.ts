@@ -19,7 +19,7 @@ export async function POST(request: Request) {
       reference_id: "TEST-WEBHOOK-PING",
       amount: 10000,
       status: "PENDING",
-      note: "Ini adalah event pengujian webhook dari PayNusa.",
+      note: "Ini adalah event pengujian webhook dari NusaPay.",
     },
   });
 

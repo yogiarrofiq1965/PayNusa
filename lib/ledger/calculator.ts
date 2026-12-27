@@ -13,7 +13,7 @@ export interface SettlementCalculation {
 }
 
 /**
- * Calculates PayNusa settlement with transparent separation of provider fee
+ * Calculates NusaPay settlement with transparent separation of provider fee
  * and platform fee (1.5%), ensuring fees are never double-charged.
  *
  * Example (no provider fee):
@@ -60,7 +60,7 @@ export interface WithdrawalCalculation {
 }
 
 /**
- * Calculates PayNusa withdrawal cost.
+ * Calculates NusaPay withdrawal cost.
  * Example:
  * - Nominal pencairan: Rp100.000
  * - Biaya transfer platform: Rp1.500

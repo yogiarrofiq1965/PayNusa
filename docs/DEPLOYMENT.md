@@ -1,4 +1,4 @@
-# Panduan Konfigurasi & Deployment PayNusa
+# Panduan Konfigurasi & Deployment NusaPay
 
 ## 1. Konfigurasi Supabase
 
@@ -21,7 +21,7 @@
 
 ## 2. Konfigurasi Payment Provider (Sandbox / Production)
 
-PayNusa menggunakan arsitektur adapter di `lib/providers/`:
+NusaPay menggunakan arsitektur adapter di `lib/providers/`:
 - `PAYMENT_PROVIDER=unconfigured` (default): Mode Sandbox aman. Tidak membuat transaksi palsu.
 - `PAYMENT_PROVIDER=xendit`: Mendukung Dynamic QRIS (`POST /qr_codes`), Invoice / Payment Link (`POST /v2/invoices`), Disbursement (`POST /disbursements`), dan verifikasi webhook `x-callback-token`.
 - `PAYMENT_PROVIDER=midtrans`: Mendukung Dynamic QRIS (`POST /v2/charge`) dan verifikasi webhook SHA-512.

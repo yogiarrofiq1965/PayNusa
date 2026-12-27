@@ -106,11 +106,11 @@ export function SidebarShell({
         <div className="flex h-16 items-center justify-between border-b border-slate-100 px-5">
           <Link href="/" className="flex items-center gap-2.5">
             <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-900 text-white font-bold text-sm shadow-sm">
-              PN
+              NP
             </div>
             <div>
               <span className="block text-base font-bold leading-none text-indigo-950">
-                PayNusa
+                NusaPay
               </span>
               <span className="text-[11px] text-slate-500">
                 {isAdminView ? "Admin Console" : "Merchant Panel"}

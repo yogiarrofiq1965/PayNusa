@@ -65,9 +65,9 @@ export async function dispatchMerchantWebhook(params: {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          "X-PayNusa-Event": params.eventType,
-          "X-PayNusa-Event-Id": eventId,
-          "X-PayNusa-Signature": signature,
+          "X-NusaPay-Event": params.eventType,
+          "X-NusaPay-Event-Id": eventId,
+          "X-NusaPay-Signature": signature,
         },
         body: rawBody,
         signal: controller.signal,

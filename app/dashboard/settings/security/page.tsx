@@ -51,7 +51,7 @@ export default function SecuritySettingsPage() {
           Keamanan & PIN Transaksi
         </h1>
         <p className="text-sm text-slate-500">
-          Atur PIN keamanan 6 digit khusus platform PayNusa untuk melindungi pencairan dana.
+          Atur PIN keamanan 6 digit khusus platform NusaPay untuk melindungi pencairan dana.
         </p>
       </div>
 

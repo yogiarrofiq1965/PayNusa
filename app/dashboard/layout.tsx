@@ -8,7 +8,7 @@ export default async function DashboardLayout({
   children: React.ReactNode;
 }) {
   const ctx = await getAuthContext();
-  const businessName = ctx?.merchant?.business_name || "PayNusa Merchant";
+  const businessName = ctx?.merchant?.business_name || "NusaPay Merchant";
   const userName = ctx?.profile?.full_name || "Guest Preview";
   const environment = ctx?.merchant?.environment || getEnvMode();
 

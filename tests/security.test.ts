@@ -54,8 +54,8 @@ describe("Security, Auth, PIN, Rate Limit & Provider Guard", () => {
 
   it("generates hashed API key pair with no plaintext secret duplication", () => {
     const pair = generateApiKeyPair("sandbox");
-    expect(pair.apiKey.startsWith("pn_test_")).toBe(true);
-    expect(pair.secretKey.startsWith("pns_test_")).toBe(true);
+    expect(pair.apiKey.startsWith("np_test_")).toBe(true);
+    expect(pair.secretKey.startsWith("nps_test_")).toBe(true);
     expect(pair.apiKeyHash).not.toBe(pair.apiKey);
     expect(pair.secretHash).not.toBe(pair.secretKey);
   });

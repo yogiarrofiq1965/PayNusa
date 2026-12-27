@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { Plus, Loader2, RefreshCw, ExternalLink } from "lucide-react";
+import { useEffect, useState, useMemo } from "react";
+import { Plus, Loader2, RefreshCw, ExternalLink, Search } from "lucide-react";
 import { createClient, isSupabaseConfigured } from "@/lib/supabase/client";
+import { useDebounce } from "@/lib/hooks/use-debounce";
 import { formatIDR, formatWIB } from "@/lib/utils";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -32,6 +33,24 @@ export default function TransactionsPage() {
   const [customerName, setCustomerName] = useState("");
   const [description, setDescription] = useState("");
   const [method, setMethod] = useState<"QRIS" | "PAYMENT_LINK">("QRIS");
+  const [searchQuery, setSearchQuery] = useState("");
+  const [statusFilter, setStatusFilter] = useState("ALL");
+  const debouncedSearch = useDebounce(searchQuery, 250);
+
+  const filteredRows = useMemo(() => {
+    const q = debouncedSearch.trim().toLowerCase();
+    return rows.filter((tx) => {
+      if (statusFilter !== "ALL" && tx.status.toUpperCase() !== statusFilter) {
+        return false;
+      }
+      if (!q) return true;
+      return (
+        tx.reference_id.toLowerCase().includes(q) ||
+        (tx.customer_name || "").toLowerCase().includes(q) ||
+        tx.payment_method.toLowerCase().includes(q)
+      );
+    });
+  }, [rows, debouncedSearch, statusFilter]);
 
   async function loadData() {
     setLoading(true);
@@ -188,6 +207,29 @@ export default function TransactionsPage() {
         </Card>
       )}
 
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+        <div className="relative flex-1">
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+          <Input
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder="Cari Reference ID, nama pelanggan, atau metode..."
+            className="pl-9"
+          />
+        </div>
+        <select
+          value={statusFilter}
+          onChange={(e) => setStatusFilter(e.target.value)}
+          className="flex h-10 rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-700"
+        >
+          <option value="ALL">Semua Status</option>
+          <option value="PENDING">Pending</option>
+          <option value="PAID">Paid</option>
+          <option value="EXPIRED">Expired</option>
+          <option value="FAILED">Failed</option>
+        </select>
+      </div>
+
       <Card>
         <CardContent className="p-0">
           <div className="overflow-x-auto">
@@ -210,14 +252,14 @@ export default function TransactionsPage() {
                       Memuat transaksi...
                     </td>
                   </tr>
-                ) : rows.length === 0 ? (
+                ) : filteredRows.length === 0 ? (
                   <tr>
                     <td colSpan={7} className="px-5 py-10 text-center text-slate-500">
-                      Belum ada transaksi.
+                      {rows.length === 0 ? "Belum ada transaksi." : "Tidak ada transaksi sesuai filter."}
                     </td>
                   </tr>
                 ) : (
-                  rows.map((tx) => (
+                  filteredRows.map((tx) => (
                     <tr key={tx.id} className="hover:bg-slate-50">
                       <td className="px-5 py-3.5 font-mono text-xs font-medium text-indigo-900">
                         <div className="flex items-center gap-2">

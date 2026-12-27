@@ -212,7 +212,7 @@ export default function WithdrawalsPage() {
                   required
                 />
                 <p className="text-[11px] text-slate-500">
-                  Jangan masukkan PIN ATM, mobile banking, atau OTP. Gunakan PIN khusus PayNusa.
+                  Jangan masukkan PIN ATM, mobile banking, atau OTP. Gunakan PIN khusus NusaPay.
                 </p>
               </div>
 

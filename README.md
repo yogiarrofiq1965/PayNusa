@@ -1,4 +1,4 @@
-# PayNusa — Full Stack Payment Gateway Platform
+# NusaPay — Full Stack Payment Gateway Platform
 
 Platform payment gateway modern dengan desain dashboard sederhana (terinspirasi dari `panel.otomatis.vip`), arsitektur provider modular, pencatatan double-entry ledger, QRIS management, settlement otomatis (1,5%), pencairan dana (Rp1.500), REST API v1, webhook bertanda tangan HMAC, dan Admin Dashboard.
 

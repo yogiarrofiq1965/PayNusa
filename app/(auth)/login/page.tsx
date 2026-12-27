@@ -63,7 +63,7 @@ export default function LoginPage() {
       <CardHeader>
         <CardTitle>Masuk ke Dashboard</CardTitle>
         <CardDescription>
-          Gunakan email dan password akun merchant PayNusa Anda.
+          Gunakan email dan password akun merchant NusaPay Anda.
         </CardDescription>
       </CardHeader>
       <CardContent>

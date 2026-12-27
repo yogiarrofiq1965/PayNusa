@@ -2,9 +2,15 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "PayNusa — Platform Payment Gateway Modern",
+  title: {
+    default: "NusaPay — Platform Payment Gateway Modern",
+    template: "%s | NusaPay",
+  },
   description:
-    "Kelola QRIS, transaksi real-time, settlement otomatis, pencairan dana, API merchant, dan webhook dalam satu dashboard sederhana.",
+    "NusaPay membantu bisnis mengelola QRIS Statis & Dinamis, transaksi real-time, callback otomatis, settlement terjadwal, pencairan dana, dan REST API dalam satu dashboard cepat dan aman.",
+  icons: {
+    icon: "/icon.svg",
+  },
 };
 
 export default function RootLayout({

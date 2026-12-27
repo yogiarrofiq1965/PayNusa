@@ -1,8 +1,8 @@
 {
-  "name": "paynusa",
+  "name": "nusapay",
   "version": "1.0.0",
   "private": true,
-  "description": "PayNusa - Full Stack Payment Gateway Platform",
+  "description": "NusaPay - Full Stack Payment Gateway Platform",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

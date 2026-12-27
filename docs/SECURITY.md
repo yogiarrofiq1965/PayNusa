@@ -1,4 +1,4 @@
-# Arsitektur Keamanan & Double-Entry Ledger PayNusa
+# Arsitektur Keamanan & Double-Entry Ledger NusaPay
 
 ## 1. Prinsip Keuangan
 - Semua nominal disimpan sebagai `BIGINT` (integer IDR) untuk menghindari galat pembulatan floating point.
@@ -14,7 +14,7 @@
 ## 3. Keamanan Kredensial
 - **PIN Transaksi:** di-hash dengan bcrypt (salt rounds 12), tidak pernah disimpan plaintext, verifikasi password wajib saat membuat/mengubah PIN, penguncian 15 menit setelah 5 kali salah.
 - **API Key & Secret:** disimpan sebagai SHA-256 hash. Secret hanya ditampilkan sekali saat pembuatan atau rotasi.
-- **Webhook Merchant:** ditandatangani HMAC-SHA256 pada header `X-PayNusa-Signature`.
+- **Webhook Merchant:** ditandatangani HMAC-SHA256 pada header `X-NusaPay-Signature`.
 - **Service Role Key:** hanya digunakan di `lib/supabase/admin.ts` untuk server routes, webhook, dan cron job.
 
 ## 4. Row Level Security (RLS)

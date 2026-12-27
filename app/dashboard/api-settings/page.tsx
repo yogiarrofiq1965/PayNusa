@@ -61,7 +61,7 @@ const res = await fetch("https://your-domain.vercel.app/api/v1/payments", {
   method: "POST",
   headers: {
     "Content-Type": "application/json",
-    "X-API-Key": process.env.PAYNUSA_API_KEY,
+    "X-API-Key": process.env.NUSAPAY_API_KEY,
     "Idempotency-Key": "order-1001"
   },
   body: JSON.stringify({
@@ -75,8 +75,8 @@ const data = await res.json();`,
     node: `// Node.js dengan HMAC Signature + Nonce Anti-Replay
 import crypto from "crypto";
 
-const apiKey = process.env.PAYNUSA_API_KEY;
-const secretKey = process.env.PAYNUSA_SECRET_KEY;
+const apiKey = process.env.NUSAPAY_API_KEY;
+const secretKey = process.env.NUSAPAY_SECRET_KEY;
 const secretHash = crypto.createHash("sha256").update(secretKey).digest("hex");
 const timestamp = String(Math.floor(Date.now() / 1000));
 const nonce = crypto.randomUUID();
@@ -98,7 +98,7 @@ curl_setopt($ch, CURLOPT_POSTFIELDS, $payload);
 curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
 curl_setopt($ch, CURLOPT_HTTPHEADER, [
   "Content-Type: application/json",
-  "X-API-Key: " . getenv("PAYNUSA_API_KEY"),
+  "X-API-Key: " . getenv("NUSAPAY_API_KEY"),
   "Idempotency-Key: order-1001"
 ]);
 $response = curl_exec($ch);
