@@ -1,13 +1,14 @@
 "use client";
 
-import { useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Loader2, AlertCircle } from "lucide-react";
 import { loginSchema } from "@/lib/validations/schemas";
 import { createClient, isSupabaseConfigured } from "@/lib/supabase/client";
+import { getSafeRedirectPath, translateAuthError } from "@/lib/auth/errors";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { PasswordInput } from "@/components/ui/password-input";
@@ -17,10 +18,18 @@ import type { z } from "zod";
 
 type LoginValues = z.infer<typeof loginSchema>;
 
-export default function LoginPage() {
+function LoginForm() {
   const router = useRouter();
+  const searchParams = useSearchParams();
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    const errParam = searchParams.get("error");
+    if (errParam === "auth_callback_failed") {
+      setErrorMsg("Tautan verifikasi tidak valid atau sudah kadaluarsa. Silakan coba masuk atau kirim ulang.");
+    }
+  }, [searchParams]);
 
   const form = useForm<LoginValues>({
     resolver: zodResolver(loginSchema),
@@ -31,7 +40,7 @@ export default function LoginPage() {
     setErrorMsg(null);
     if (!isSupabaseConfigured()) {
       setErrorMsg(
-        "Supabase belum dikonfigurasi. Tambahkan NEXT_PUBLIC_SUPABASE_URL dan NEXT_PUBLIC_SUPABASE_ANON_KEY pada .env.local."
+        "Supabase belum dikonfigurasi. Tambahkan NEXT_PUBLIC_SUPABASE_URL dan NEXT_PUBLIC_SUPABASE_ANON_KEY pada environment variables."
       );
       return;
     }
@@ -40,19 +49,22 @@ export default function LoginPage() {
     try {
       const supabase = createClient();
       const { error } = await supabase.auth.signInWithPassword({
-        email: values.email,
+        email: values.email.trim(),
         password: values.password,
       });
 
       if (error) {
-        setErrorMsg(error.message);
+        setErrorMsg(translateAuthError(error.message));
         return;
       }
 
-      router.push("/dashboard");
+      const target = getSafeRedirectPath(searchParams.get("redirectTo"));
+      router.push(target);
       router.refresh();
     } catch (err) {
-      setErrorMsg(err instanceof Error ? err.message : "Gagal masuk.");
+      setErrorMsg(
+        err instanceof Error ? translateAuthError(err.message) : "Gagal masuk."
+      );
     } finally {
       setLoading(false);
     }
@@ -80,6 +92,7 @@ export default function LoginPage() {
             <Input
               id="email"
               type="email"
+              autoComplete="email"
               placeholder="nama@toko.com"
               {...form.register("email")}
             />
@@ -100,6 +113,7 @@ export default function LoginPage() {
             </div>
             <PasswordInput
               id="password"
+              autoComplete="current-password"
               placeholder="••••••••"
               {...form.register("password")}
             />
@@ -122,5 +136,21 @@ export default function LoginPage() {
         </p>
       </CardContent>
     </Card>
+  );
+}
+
+export default function LoginPage() {
+  return (
+    <Suspense
+      fallback={
+        <Card className="border-slate-200/80 shadow-sm">
+          <CardContent className="flex items-center justify-center py-12">
+            <Loader2 className="h-5 w-5 animate-spin text-indigo-900" />
+          </CardContent>
+        </Card>
+      }
+    >
+      <LoginForm />
+    </Suspense>
   );
 }

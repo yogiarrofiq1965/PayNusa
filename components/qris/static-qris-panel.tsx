@@ -136,25 +136,36 @@ export function StaticQrisPanel() {
   }
 
   async function toggleActive(item: StaticQrisItem) {
+    setMessage(null);
     const supabase = createClient();
-    await supabase
+    const { error } = await supabase
       .from("uploaded_qris")
       .update({ is_active: !item.is_active })
       .eq("id", item.id)
       .eq("qris_type", "uploaded_static");
+    if (error) {
+      setMessage(`Gagal mengubah status QRIS Statis: ${error.message}`);
+      return;
+    }
     loadQris();
   }
 
   async function handleDelete(item: StaticQrisItem) {
+    setMessage(null);
     const supabase = createClient();
-    if (item.storage_path) {
-      await supabase.storage.from("qris-images").remove([item.storage_path]);
-    }
-    await supabase
+    const { error } = await supabase
       .from("uploaded_qris")
       .delete()
       .eq("id", item.id)
       .eq("qris_type", "uploaded_static");
+    if (error) {
+      setMessage(`Gagal menghapus QRIS Statis: ${error.message}`);
+      return;
+    }
+    if (item.storage_path) {
+      await supabase.storage.from("qris-images").remove([item.storage_path]);
+    }
+    setMessage("QRIS Statis berhasil dihapus.");
     loadQris();
   }
 

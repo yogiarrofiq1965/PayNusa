@@ -2,11 +2,13 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Loader2, AlertCircle, CheckCircle2 } from "lucide-react";
 import { registerSchema } from "@/lib/validations/schemas";
 import { createClient, isSupabaseConfigured } from "@/lib/supabase/client";
+import { translateAuthError } from "@/lib/auth/errors";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { PasswordInput } from "@/components/ui/password-input";
@@ -17,6 +19,7 @@ import type { z } from "zod";
 type RegisterValues = z.infer<typeof registerSchema>;
 
 export default function RegisterPage() {
+  const router = useRouter();
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
@@ -32,7 +35,7 @@ export default function RegisterPage() {
 
     if (!isSupabaseConfigured()) {
       setErrorMsg(
-        "Supabase belum dikonfigurasi. Lengkapi NEXT_PUBLIC_SUPABASE_URL dan NEXT_PUBLIC_SUPABASE_ANON_KEY di .env.local."
+        "Supabase belum dikonfigurasi. Lengkapi NEXT_PUBLIC_SUPABASE_URL dan NEXT_PUBLIC_SUPABASE_ANON_KEY pada environment variables."
       );
       return;
     }
@@ -40,26 +43,41 @@ export default function RegisterPage() {
     setLoading(true);
     try {
       const supabase = createClient();
-      const { error } = await supabase.auth.signUp({
-        email: values.email,
+      const { data, error } = await supabase.auth.signUp({
+        email: values.email.trim(),
         password: values.password,
         options: {
-          data: { full_name: values.fullName },
+          data: { full_name: values.fullName.trim() },
           emailRedirectTo: `${window.location.origin}/api/auth/callback`,
         },
       });
 
       if (error) {
-        setErrorMsg(error.message);
+        setErrorMsg(translateAuthError(error.message));
+        return;
+      }
+
+      // Supabase returns empty identities when the email is already registered
+      if (data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) {
+        setErrorMsg("Email ini sudah terdaftar. Silakan masuk melalui halaman Login.");
+        return;
+      }
+
+      // If email confirmation is disabled, user receives a live session immediately
+      if (data.session) {
+        router.push("/dashboard");
+        router.refresh();
         return;
       }
 
       setSuccessMsg(
-        "Registrasi berhasil! Silakan cek inbox email Anda untuk verifikasi akun sebelum masuk ke dashboard."
+        "Registrasi berhasil! Silakan cek inbox atau folder spam email Anda untuk verifikasi akun sebelum masuk ke dashboard."
       );
       form.reset();
     } catch (err) {
-      setErrorMsg(err instanceof Error ? err.message : "Registrasi gagal.");
+      setErrorMsg(
+        err instanceof Error ? translateAuthError(err.message) : "Registrasi gagal."
+      );
     } finally {
       setLoading(false);
     }
@@ -92,6 +110,7 @@ export default function RegisterPage() {
             <Label htmlFor="fullName">Nama Lengkap</Label>
             <Input
               id="fullName"
+              autoComplete="name"
               placeholder="Yogi Pratama"
               {...form.register("fullName")}
             />
@@ -105,6 +124,7 @@ export default function RegisterPage() {
             <Input
               id="email"
               type="email"
+              autoComplete="email"
               placeholder="nama@toko.com"
               {...form.register("email")}
             />
@@ -117,6 +137,7 @@ export default function RegisterPage() {
             <Label htmlFor="password">Password</Label>
             <PasswordInput
               id="password"
+              autoComplete="new-password"
               placeholder="Minimal 8 karakter (huruf & angka)"
               {...form.register("password")}
             />
@@ -129,6 +150,7 @@ export default function RegisterPage() {
             <Label htmlFor="confirmPassword">Konfirmasi Password</Label>
             <PasswordInput
               id="confirmPassword"
+              autoComplete="new-password"
               placeholder="Ulangi password"
               {...form.register("confirmPassword")}
             />
