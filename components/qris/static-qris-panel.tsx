@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Upload, Trash2, QrCode, AlertTriangle, Loader2, Eye } from "lucide-react";
+import { Upload, Trash2, QrCode, AlertTriangle, Loader2, Eye, Pencil, Code2 } from "lucide-react";
 import { createClient, isSupabaseConfigured } from "@/lib/supabase/client";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -32,6 +32,10 @@ export function StaticQrisPanel() {
   const [file, setFile] = useState<File | null>(null);
   const [message, setMessage] = useState<string | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+  const [editing, setEditing] = useState<StaticQrisItem | null>(null);
+  const [editDisplayName, setEditDisplayName] = useState("");
+  const [editStoreName, setEditStoreName] = useState("");
+  const [savingEdit, setSavingEdit] = useState(false);
 
   async function loadQris() {
     setLoading(true);
@@ -169,6 +173,36 @@ export function StaticQrisPanel() {
     loadQris();
   }
 
+  function openEdit(item: StaticQrisItem) {
+    setEditing(item);
+    setEditDisplayName(item.display_name);
+    setEditStoreName(item.store_name);
+  }
+
+  async function handleSaveEdit(e: React.FormEvent) {
+    e.preventDefault();
+    if (!editing) return;
+    setSavingEdit(true);
+    setMessage(null);
+    const supabase = createClient();
+    const { error } = await supabase
+      .from("uploaded_qris")
+      .update({
+        display_name: editDisplayName.trim(),
+        store_name: editStoreName.trim(),
+      })
+      .eq("id", editing.id)
+      .eq("qris_type", "uploaded_static");
+    setSavingEdit(false);
+    if (error) {
+      setMessage(`Gagal memperbarui QRIS Statis: ${error.message}`);
+      return;
+    }
+    setEditing(null);
+    setMessage("Informasi QRIS Statis berhasil diperbarui.");
+    loadQris();
+  }
+
   return (
     <div className="space-y-6">
       <div className="flex items-start gap-3 rounded-xl border border-amber-200 bg-amber-50 p-4 text-xs text-amber-900">
@@ -280,6 +314,10 @@ export function StaticQrisPanel() {
                       Preview
                     </Button>
                   )}
+                  <Button variant="outline" size="sm" onClick={() => openEdit(item)}>
+                    <Pencil className="h-3.5 w-3.5" />
+                    Edit
+                  </Button>
                   <Button variant="destructive" size="sm" onClick={() => handleDelete(item)}>
                     <Trash2 className="h-3.5 w-3.5" />
                   </Button>
@@ -289,6 +327,80 @@ export function StaticQrisPanel() {
           ))
         )}
       </div>
+
+      {editing && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4"
+          onClick={() => setEditing(null)}
+        >
+          <div
+            className="w-full max-w-md rounded-xl bg-white p-5 shadow-xl space-y-4"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <h3 className="text-base font-bold text-slate-900">Edit Informasi QRIS Statis</h3>
+            <form onSubmit={handleSaveEdit} className="space-y-3">
+              <div className="space-y-1">
+                <Label>Nama QRIS</Label>
+                <Input
+                  value={editDisplayName}
+                  onChange={(e) => setEditDisplayName(e.target.value)}
+                  required
+                />
+              </div>
+              <div className="space-y-1">
+                <Label>Nama Toko / Merchant</Label>
+                <Input
+                  value={editStoreName}
+                  onChange={(e) => setEditStoreName(e.target.value)}
+                  required
+                />
+              </div>
+              <div className="flex justify-end gap-2 pt-2">
+                <Button type="button" variant="outline" onClick={() => setEditing(null)}>
+                  Batal
+                </Button>
+                <Button type="submit" disabled={savingEdit}>
+                  {savingEdit && <Loader2 className="h-4 w-4 animate-spin" />}
+                  Simpan
+                </Button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2 text-base">
+            <Code2 className="h-4 w-4 text-indigo-900" />
+            Integrasi API QRIS Statis
+          </CardTitle>
+          <CardDescription>
+            Ambil URL gambar QRIS statis milik merchant Anda dari server backend website merchant.
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <pre className="overflow-x-auto rounded-xl bg-slate-950 p-4 text-xs text-indigo-100">
+{`GET /api/v1/static-qris
+Headers:
+  X-API-Key: np_test_...
+
+// Response:
+{
+  "success": true,
+  "data": [
+    {
+      "id": "...",
+      "display_name": "Yogi Store",
+      "store_name": "Mie Dower",
+      "image_url": "https://.../qris-images/...",
+      "is_active": true
+    }
+  ]
+}`}
+          </pre>
+        </CardContent>
+      </Card>
 
       {previewUrl && (
         <div
