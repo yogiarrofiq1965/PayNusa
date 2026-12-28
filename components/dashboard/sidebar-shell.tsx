@@ -21,6 +21,9 @@ import {
   Menu,
   X,
   Bell,
+  Building2,
+  FlaskConical,
+  Scale,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { StatusBadge } from "./status-badge";
@@ -34,16 +37,19 @@ interface NavItem {
 
 const MERCHANT_NAV: NavItem[] = [
   { label: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
+  { label: "Balance & Settlement", href: "/dashboard/balance", icon: Scale },
   { label: "Transaksi", href: "/dashboard/transactions", icon: ArrowLeftRight },
   { label: "Metode Pembayaran", href: "/dashboard/payment-methods", icon: CreditCard },
   { label: "QRIS Management", href: "/dashboard/qris", icon: QrCode },
   { label: "Settlement", href: "/dashboard/settlement", icon: CalendarClock },
+  { label: "Payout Destinations", href: "/dashboard/payout-destinations", icon: Building2 },
   { label: "Withdraw / Pencairan", href: "/dashboard/withdrawals", icon: Wallet },
   { label: "API Settings", href: "/dashboard/api-settings", icon: KeyRound },
   { label: "Webhook Settings", href: "/dashboard/webhooks", icon: Webhook },
   { label: "Pengaturan Merchant", href: "/dashboard/settings/merchant", icon: Store },
   { label: "Profil", href: "/dashboard/settings/profile", icon: User },
   { label: "Keamanan & PIN", href: "/dashboard/settings/security", icon: ShieldCheck },
+  { label: "NusaPay Playground", href: "/playground", icon: FlaskConical },
   { label: "Pusat Bantuan", href: "/dashboard/help", icon: HelpCircle },
 ];
 
